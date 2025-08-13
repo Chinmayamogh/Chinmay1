@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login & Sign Up</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container-wrapper">
+    <h1 class="floating-title">TuneScope</h1>
+    <div class="container">
+      <div class="tabs">
+        <button id="loginTab" class="active">Login</button>
+        <button id="signupTab">Sign Up</button>
+      </div>
+
+      <form id="loginForm" class="active">
+        <input type="email" id="loginEmail" placeholder="Email" required />
+        <div class="password-container">
+          <input type="password" id="loginPassword" placeholder="Password" required />
+          <span onclick="togglePassword('loginPassword')">👁️</span>
+        </div>
+        <button class="submit" type="submit">Login</button>
+        <p class="message" id="loginMsg"></p>
+      </form>
+
+      <form id="signupForm">
+        <input type="text" id="signupName" placeholder="Full Name" required />
+        <input type="email" id="signupEmail" placeholder="Email" required />
+        <div class="password-container">
+          <input type="password" id="signupPassword" placeholder="Password" required />
+          <span onclick="togglePassword('signupPassword')">👁️</span>
+        </div>
+        <button class="submit" type="submit">Sign Up</button>
+        <p class="message" id="signupMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>

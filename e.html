@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathShalaa - Your Learning Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0d0d0d; /* Dark background */
+            color: #f0f0f0; /* Light text */
+            line-height: 1.6;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background-color: #000;
+            color: #f0f0f0;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        .header h1 {
+            font-family: 'Playfair Display', serif; /* Artistic font */
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 0 5px 10px #ffcc00; /* Golden shadow */
+        }
+        .header p {
+            margin: 0.5rem 0 0;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            text-align: center;
+            padding: 0.5rem 0;
+            border-top: 2px solid #333;
+        }
+        .nav-bar a {
+            color: #f0f0f0;
+            text-decoration: none;
+            padding: 0 1rem;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+        .nav-bar a:hover {
+            color: #ffcc00;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=2940&auto=format&fit=crop') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7); /* Dark overlay */
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin: 0 0 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .cta-button {
+            background-color: #ffcc00; /* Golden button */
+            color: #000;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .cta-button:hover {
+            background-color: #e6b800; /* Darker golden on hover */
+            transform: translateY(-2px);
+        }
+
+        /* Main Content Sections */
+        .section {
+            padding: 4rem 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #ffcc00; /* Golden title */
+            margin-bottom: 3rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Course Grid */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .course-card {
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+        }
+        .course-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .course-content {
+            padding: 1.5rem;
+        }
+        .course-content h3 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            color: #ffcc00;
+            font-family: 'Playfair Display', serif;
+        }
+        .course-content p {
+            font-size: 1rem;
+            color: #ccc;
+        }
+        .course-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #ffcc00;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .course-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        .feature-item i {
+            font-size: 3rem;
+            color: #ffcc00;
+            margin-bottom: 1rem;
+        }
+        .feature-item h4 {
+            font-size: 1.25rem;
+            margin-top: 0;
+            font-family: 'Playfair Display', serif;
+            color: #f0f0f0;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #000;
+            color: #f0f0f0;
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>PathShalaa</h1>
+            <p>Your path to knowledge starts here.</p>
+        </div>
+    </header>
+
+    <nav class="nav-bar">
+        <div class="container">
+            <a href="#courses">Courses</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Learn Anything, Anywhere, Anytime</h2>
+            <p>Explore our wide range of courses designed to help you grow your skills and achieve your goals. From technology to art, we have it all.</p>
+            <a href="#courses" class="cta-button">Start Learning Now</a>
+        </div>
+    </section>
+
+    <main>
+        <section id="courses" class="section">
+            <div class="container">
+                <h2 class="section-title">Our Courses</h2>
+                <div class="course-grid">
+                    <div class="course-card">
+                        <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=2752&auto=format&fit=crop" alt="Web Development Course">
+                        <div class="course-content">
+                            <h3>Web Development Fundamentals</h3>
+                            <p>Learn the basics of HTML, CSS, and JavaScript to build your first websites. Perfect for beginners.</p>
+                            <a href="#" class="course-link">View Course &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <img src="https://images.unsplash.com/photo-1628155913915-d227494a861f?q=80&w=2940&auto=format&fit=crop" alt="Python Programming Course">
+                        <div class="course-content">
+                            <h3>Introduction to Python</h3>
+                            <p>Master one of the most popular programming languages. Ideal for data science, AI, and backend development.</p>
+                            <a href="#" class="course-link">View Course &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <img src="https://images.unsplash.com/photo-1587829742468-d6211c422896?q=80&w=2670&auto=format&fit=crop" alt="Graphic Design Course">
+                        <div class="course-content">
+                            <h3>Creative Graphic Design</h3>
+                            <p>Unleash your creativity with tools like Adobe Photoshop and Illustrator. Learn design principles and techniques.</p>
+                            <a href="#" class="course-link">View Course &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <img src="https://images.unsplash.com/photo-1550439062-609e1531270e?q=80&w=2940&auto=format&fit=crop" alt="Data Science Course">
+                        <div class="course-content">
+                            <h3>Data Science for Beginners</h3>
+                            <p>An introduction to data analysis, machine learning, and data visualization using popular libraries.</p>
+                            <a href="#" class="course-link">View Course &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section" style="background-color: #1a1a1a;">
+            <div class="container">
+                <h2 class="section-title">Why Choose PathShalaa?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-desktop"></i>
+                        <h4>Flexible Learning</h4>
+                        <p>Learn at your own pace with our on-demand video lectures and downloadable resources.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <h4>Expert Instructors</h4>
+                        <p>Our courses are taught by industry professionals and passionate educators with real-world experience.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-certificate"></i>
+                        <h4>Certificate on Completion</h4>
+                        <p>Receive a verifiable certificate to showcase your new skills and enhance your resume.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container" style="text-align: center;">
+                <h2 class="section-title">Get In Touch</h2>
+                <p>Have questions about our courses or need support? We're here to help!</p>
+                <a href="mailto:info@pathshalaa.com" class="cta-button">Contact Us</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 PathShalaa. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
